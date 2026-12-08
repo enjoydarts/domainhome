@@ -1,8 +1,8 @@
 # デプロイ / Deploy
 
-本番の Cloudflare アカウントへのデプロイはこのリポジトリの作業では行っていません。手順はオペレーターが自分のアカウントで実行するものです。
+コミット済みの Wrangler 設定は、メンテナの D1 `domainhome` と `https://domainho.me` を指しています。このまま別アカウントへデプロイすると、そのデータベースとルートには届きません。自分のアカウントでは `database_id`、ルート、WebAuthn の値を差し替えてください。
 
-This repository was not deployed to a production Cloudflare account. Run these steps in your own account.
+The committed Wrangler config points at the maintainer's D1 database and `https://domainho.me`. Replace `database_id`, the route, and the WebAuthn values before deploying to another account.
 
 ## 前提 / Before you deploy
 
@@ -21,7 +21,7 @@ npx wrangler d1 create domainhome
 - `apps/web/wrangler.jsonc`
 - `apps/scheduler/wrangler.jsonc`
 
-プレースホルダ `00000000-0000-0000-0000-000000000001` のままデプロイしない。
+このリポジトリの設定は、2026-12-08 にアカウントへ作った D1 `domainhome` と、カスタムドメイン `domainho.me` を指しています。別アカウントへ出すときは、その `database_id` とルートを自分のものに変えてください。プレースホルダのままデプロイしないでください。
 
 ```sh
 pnpm --filter @domainhome/web exec wrangler d1 migrations apply domainhome --remote
@@ -33,12 +33,12 @@ pnpm --filter @domainhome/web exec wrangler d1 migrations apply domainhome --rem
 
 web Worker:
 
+`WEBAUTHN_RP_ID` と `WEBAUTHN_ORIGIN` は秘密ではなく、`apps/web/wrangler.jsonc` の `vars` です。秘密にするのはセットアップトークンと暗号鍵だけです。
+
 ```sh
 cd apps/web
 pnpm exec wrangler secret put SETUP_TOKEN
 pnpm exec wrangler secret put CREDENTIALS_KEY
-pnpm exec wrangler secret put WEBAUTHN_RP_ID
-pnpm exec wrangler secret put WEBAUTHN_ORIGIN
 # Namecheap を API で読む場合だけ
 # pnpm exec wrangler secret put NAMECHEAP_EGRESS_IP
 ```

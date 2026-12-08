@@ -10,7 +10,7 @@
     {
       "binding": "DB",
       "database_name": "domainhome",
-      "database_id": "00000000-0000-0000-0000-000000000001",
+      "database_id": "378cfa6b-9897-4b67-af83-79f373575d52",
       "migrations_dir": "../../migrations"
     }
   ]

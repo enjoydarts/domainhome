@@ -2,6 +2,7 @@ node_modules/
 .svelte-kit/
 .wrangler/
 .dev.vars
+.deploy-secrets
 dist/
 playwright-report/
 test-results/

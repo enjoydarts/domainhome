@@ -1,0 +1,4 @@
+domain,registrar,expiration_date,registration_date,auto_renew,renewal_minor,currency,renewal_years,notes
+example.com,spaceship,2027-07-01,2025-07-01,true,968,USD,1,Sample only
+example.net,dynadot,2027-02-01,,false,1252,USD,1,Sample only
+example.org,other,2027-03-01,,,,,,Unknown price

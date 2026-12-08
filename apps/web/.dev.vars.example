@@ -1,0 +1,8 @@
+# Copy to .dev.vars. Do not commit .dev.vars.
+# CREDENTIALS_KEY must be 32 bytes, base64. Generate with: openssl rand -base64 32
+SETUP_TOKEN=replace-with-a-long-random-token
+CREDENTIALS_KEY=
+WEBAUTHN_RP_ID=localhost
+WEBAUTHN_ORIGIN=http://localhost:5173
+# Optional. Namecheap is not called unless this is the whitelisted IPv4 of a fixed egress.
+# NAMECHEAP_EGRESS_IP=

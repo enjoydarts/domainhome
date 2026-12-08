@@ -1,0 +1,17 @@
+{
+  "name": "domainhome",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.26.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @domainhome/web dev",
+    "build": "pnpm --filter @domainhome/web build",
+    "check": "pnpm -r check",
+    "lint": "pnpm -r lint",
+    "test": "pnpm -r test",
+    "test:e2e": "pnpm --filter @domainhome/web test:e2e"
+  }
+}

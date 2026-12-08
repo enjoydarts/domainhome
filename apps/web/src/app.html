@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="%lang%">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="%sveltekit.assets%/favicon.svg" />
+    <script nonce="%sveltekit.nonce%">
+      (function () {
+        try {
+          var match = document.cookie.match(/(?:^|; )dh_theme=([^;]*)/);
+          var theme = match ? decodeURIComponent(match[1]) : 'system';
+          if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme;
+        } catch (e) {}
+      })();
+    </script>
+    %sveltekit.head%
+  </head>
+  <body>
+    <div style="display: contents">%sveltekit.body%</div>
+  </body>
+</html>
